@@ -1,13 +1,20 @@
 import joblib
+from pathlib import Path
+
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI()
-model = joblib.load("model/linear_regression_model.joblib")
+MODEL_PATH = Path(__file__).resolve().parent / "model" / "linear_regression_model.joblib"
+model = joblib.load(MODEL_PATH)
 
 class AreaInput(BaseModel):
-    area: float
+    area: float = Field(gt=0)
+
+
+@app.get("/healthz")
+def health_check():
+    return {"status": "ok"}
 
 @app.get("/predict")
 def get_predict():
@@ -16,10 +23,3 @@ def get_predict():
 @app.post("/predict")
 def post_predict(data: AreaInput):
     return {"area": data.area, "precio": float(model.predict([[data.area]])[0])}
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://127.0.0.1:8001", "http://localhost:8001"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)   
