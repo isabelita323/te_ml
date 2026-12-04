@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f3ed" />
+    <title>Vision Lab | Detección facial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="Vision Lab, inicio">
+        <span class="wordmark-mark" aria-hidden="true">V</span>
+        <span>VISION<span class="wordmark-light">LAB</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="eyebrow">COMPUTER VISION / 01</span>
+        <span class="api-state" id="api-state"><span class="status-dot"></span><span id="api-label">Conectando API</span></span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <div>
+          <p class="eyebrow intro-kicker">HAAR CASCADE · DETECCIÓN EN TIEMPO REAL</p>
+          <h1>Rostros a la vista<span class="period">.</span></h1>
+        </div>
+        <p class="intro-copy">Una cámara, un clasificador y una caja por cada rostro detectado.</p>
+      </section>
+
+      <section class="workspace" aria-label="Herramienta de detección facial">
+        <div class="camera-panel">
+          <div class="panel-heading">
+            <div class="panel-title"><span class="live-indicator" id="camera-indicator"></span><span id="camera-label">Cámara apagada</span></div>
+            <span class="mono" id="frame-label">EN ESPERA</span>
+          </div>
+          <div class="camera-stage" id="camera-stage">
+            <video id="camera-video" autoplay muted playsinline aria-label="Vista de la cámara"></video>
+            <canvas id="detection-canvas" aria-hidden="true"></canvas>
+            <div class="standby" id="standby">
+              <img src="faces.webp" alt="Imagen de muestra para la detección facial" />
+              <div class="standby-wash"></div>
+              <div class="standby-copy">
+                <span class="standby-mark">CV / 01</span>
+                <span>La vista de cámara aparecerá aquí</span>
+              </div>
+            </div>
+            <div class="stage-corner corner-tl"></div>
+            <div class="stage-corner corner-tr"></div>
+            <div class="stage-corner corner-bl"></div>
+            <div class="stage-corner corner-br"></div>
+          </div>
+          <div class="camera-footer">
+            <span class="mono">PROCESAMIENTO: DJANGO + OPENCV</span>
+            <span class="mono" id="resolution-label">-- × --</span>
+          </div>
+        </div>
+
+        <aside class="controls-panel" aria-label="Controles de cámara">
+          <div class="control-section">
+            <p class="eyebrow">01 / DISPOSITIVO</p>
+            <label class="field-label" for="camera-select">Cámara disponible</label>
+            <select id="camera-select" disabled>
+              <option value="">Permite el acceso para elegir</option>
+            </select>
+          </div>
+
+          <div class="control-section detection-readout">
+            <p class="eyebrow">02 / ANÁLISIS</p>
+            <div class="count-line">
+              <span class="count-number" id="face-count">0</span>
+              <span class="count-label">rostros<br />detectados</span>
+            </div>
+            <div class="readout-rule"></div>
+            <div class="readout-row"><span>Motor</span><span class="mono">HAAR / CV</span></div>
+            <div class="readout-row"><span>Frecuencia</span><span class="mono">2 FPS</span></div>
+          </div>
+
+          <div class="control-actions">
+            <button class="button button-primary" id="start-camera" type="button">
+              <span class="button-symbol" aria-hidden="true">+</span> Iniciar cámara
+            </button>
+            <button class="button button-secondary" id="stop-camera" type="button" disabled>
+              <span class="button-symbol" aria-hidden="true">■</span> Detener
+            </button>
+            <p class="error-message" id="error-message" role="status" aria-live="polite"></p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="privacy-note">
+        <span class="privacy-mark" aria-hidden="true">i</span>
+        <p>Al iniciar, fotogramas reducidos se envían a la API configurada para analizarlos. No se guardan ni se graba video. Detén la cámara para finalizar.</p>
+        <span class="mono privacy-version">DEMO 01.0</span>
+      </footer>
+    </main>
+  </body>
+</html>
