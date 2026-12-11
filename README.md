@@ -4,9 +4,13 @@ Repositorio de práctica de **ciencia de datos y Machine Learning** con Python. 
 
 ## Demo en vivo
 
-🔗 [Detector de rostros desplegado en Vercel](https://computervision-git-main-isabellazambranomartinez-4822.vercel.app/)
+| Proyecto | Plataforma | Enlace |
+| --- | --- | --- |
+| Detector de rostros | Vercel | [Abrir demo](https://computervision-git-main-isabellazambranomartinez-4822.vercel.app/) |
+| Tasador de viviendas (frontend) | Railway | [Abrir demo](https://frontend-production-5435073d.up.railway.app/) |
+| Tasador de viviendas (API backend) | Railway | [Abrir API](https://backend-production-a838faea.up.railway.app/) · [Documentación interactiva](https://backend-production-a838faea.up.railway.app/docs) |
 
-> Al abrirlo, el navegador pedirá permiso para usar la cámara.
+> En el detector de rostros, el navegador pedirá permiso para usar la cámara.
 
 ---
 
@@ -65,6 +69,8 @@ source virtual/bin/activate
 
 ## 1. Detector de rostros (Computer Vision)
 
+🔗 **Demo:** [Detector de rostros en Vercel](https://computervision-git-main-isabellazambranomartinez-4822.vercel.app/)
+
 Aplicación web que usa la cámara del navegador, envía cada fotograma al servidor y devuelve la imagen con un rectángulo sobre cada rostro detectado, junto con el contador de rostros.
 
 **Cómo funciona**
@@ -105,6 +111,12 @@ Abre `http://127.0.0.1:8000` y pulsa **Activar cámara**.
 
 ## 2. Tasador de viviendas (Regresión lineal)
 
+🔗 **Demo:**
+
+- 🌐 Frontend (web): [frontend-production-5435073d.up.railway.app](https://frontend-production-5435073d.up.railway.app/)
+- ⚙️ Backend (API): [backend-production-a838faea.up.railway.app](https://backend-production-a838faea.up.railway.app/)
+- 📖 Documentación de la API: [/docs](https://backend-production-a838faea.up.railway.app/docs)
+
 Modelo de regresión lineal que estima el **precio de una vivienda (COP)** a partir de su **superficie en m²**. Se compone de dos servicios independientes.
 
 **Backend (FastAPI)**
@@ -114,6 +126,14 @@ Modelo de regresión lineal que estima el **precio de una vivienda (COP)** a par
 | `/healthz` | GET | Comprobación de estado |
 | `/predict` | GET | Tabla de predicciones para áreas de 70 a 150 m² |
 | `/predict` | POST | Predice el precio para un área: `{"area": 100}` |
+
+Ejemplo de uso contra el despliegue en Railway:
+
+```bash
+curl -X POST https://backend-production-a838faea.up.railway.app/predict \
+  -H "Content-Type: application/json" \
+  -d '{"area": 100}'
+```
 
 **Frontend (Django):** formulario web que reenvía la consulta al backend y muestra el precio estimado. El historial de consultas se guarda en el navegador.
 
@@ -143,7 +163,12 @@ python manage.py runserver 8001
 
 Abre `http://127.0.0.1:8001`. La documentación interactiva de la API está en `http://127.0.0.1:8000/docs`.
 
-**Despliegue:** consulta [`DEPLOYMENT.md`](DEPLOYMENT.md) para publicar ambos servicios en Railway con Docker.
+**Despliegue:** consulta [`DEPLOYMENT.md`](DEPLOYMENT.md) para publicar ambos servicios en Railway con Docker. Los servicios actuales están publicados en:
+
+| Servicio | URL |
+| --- | --- |
+| Frontend | https://frontend-production-5435073d.up.railway.app/ |
+| Backend | https://backend-production-a838faea.up.railway.app/ |
 
 ---
 
